@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Personal pay-period budget tracker">
-<link rel="manifest" href="manifest.webmanifest?v=200">
+<link rel="manifest" href="manifest.webmanifest?v=310">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -220,6 +220,8 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-to
 nav.tabs .in{display:flex;max-width:560px;width:100%}
 nav.tabs button{flex:1;border:none;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute)}
 nav.tabs button.on{color:var(--ink)}
+nav.tabs .fab{flex:none;width:54px;height:46px;margin:2px 4px 0;padding:0;border-radius:16px;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;align-self:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+nav.tabs .fab:active{transform:scale(.95)}
 nav.tabs svg{width:22px;height:22px}
 #sheet{position:fixed;inset:0;display:none;z-index:50}
 #sheet.open{display:block}
@@ -243,7 +245,7 @@ nav.tabs svg{width:22px;height:22px}
 </head>
 <body>
 <div id="app">
-  <header class="top"><h1>My Finances</h1><div class="hdr-r"><div class="sub" id="hdr-sub"></div><button class="eye" id="eye" aria-label="Hide amounts"></button></div></header>
+  <header class="top"><h1>My Finances</h1><div class="hdr-r"><div class="sub" id="hdr-sub"></div><button class="eye" id="eye" aria-label="Hide amounts"></button><button class="eye" id="gear" aria-label="Setup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
   <div id="banner" class="banner" hidden></div>
   <main>
     <section id="view-home"></section>
@@ -256,9 +258,9 @@ nav.tabs svg{width:22px;height:22px}
 <nav class="tabs"><div class="in">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>Budget</button>
   <button data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button class="fab" data-act="log" aria-label="Log money"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Planned</button>
   <button data-tab="ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
-  <button data-tab="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Setup</button>
 </div></nav>
 <div id="sheet"><div class="backdrop" data-act="close"></div><div class="panel" id="sheet-body"></div></div>
 <div id="toast"></div>
@@ -481,16 +483,19 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 function banner(msg){const b=$('#banner');if(!msg){b.hidden=true;return}b.textContent=msg;b.hidden=false}
 function editingMain(){const a=document.activeElement;return a&&a.closest&&a.closest('main')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender&&!editingMain())render()},50));
+addEventListener('hashchange',()=>{if(location.hash==='#log'){clearHash();openLog()}});
+function clearHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function render(force){
   if(!force&&editingMain()){needRender=true;return}
   needRender=false;_pbMemo.clear();
   document.body.classList.toggle('hideamt',HIDE);const eb=$('#eye');eb.innerHTML=HIDE?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.5 3.4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';eb.setAttribute('aria-label',HIDE?'Show amounts':'Hide amounts');eb.classList.toggle('on',HIDE);
   for(const v of ['home','cal','plans','ins','setup'])$('#view-'+v).hidden=v!==view;
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view));
+  document.querySelectorAll('nav.tabs button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===view));$('#gear').classList.toggle('on',view==='setup');
   const sub=$('#hdr-sub');
   if(!S.ready){sub.textContent='';$('#view-'+view).innerHTML='<div class="card loading">Loading your money…</div>';return}
-  if(S.settings){const P=periodFor(today());sub.textContent=(P.hasPay?'Pay period ':'')+fmtShort(P.start)+' – '+fmtShort(P.end)}else sub.textContent='';
+  if(S.settings){const P=periodFor(today());sub.textContent=fmtShort(P.start)+' – '+fmtShort(P.end)}else sub.textContent='';
   ({home:renderHome,cal:renderCal,plans:renderPlans,ins:renderInsights,setup:renderSetup})[view]();
+  if(!render.hashDone&&S.settings){render.hashDone=true;if(location.hash==='#log'){clearHash();setTimeout(()=>openLog(),0)}}
   if(sheetCtx&&!$('#sheet-body').contains(document.activeElement)){if(sheetCtx.type==='day')openDay(sheetCtx.date);else if(sheetCtx.type==='acct')openAcct(sheetCtx.id);else if(sheetCtx.type==='goal')openGoal(sheetCtx.id)}
 }
 function openSheet(html){$('#sheet-body').innerHTML=html;$('#sheet').classList.add('open')}
@@ -559,25 +564,6 @@ function renderHome(){
     ${cats().some(c=>+c.budget)?'<div class="small muted" style="margin-top:12px">The thin line marks how far into the pay period you are.</div>':''}</div>`;
   h+=goalsCard();
 
-  // quick add
-  if(!draft.date)draft.date=t;
-  if(!draft.cat||!cats().some(c=>c.id===draft.cat))draft.cat=(cats()[0]||{}).id||null;
-  if(!acctById(draft.acct))draft.acct=defAcct();
-  if(!acctById(draft.from))draft.from=defAcct();
-  if(!acctById(draft.to)||draft.to===draft.from)draft.to=((creditAccts()[0]||accts().find(a=>a.id!==draft.from))||{}).id;
-  const k=draft.kind,multi=accts().length>1;
-  h+=`<div class="card" id="qa"><h2>Log money</h2>
-    <div class="seg-toggle"><button data-k="out" class="${k==='out'?'on':''}">Spent</button><button data-k="in" class="${k==='in'?'on':''}">Received</button>${multi?`<button data-k="transfer" class="${k==='transfer'?'on':''}">Transfer</button>`:''}</div>
-    <div class="amount-wrap"><span class="cur">${esc(cur())}</span><input class="amount-in" id="qa-amt" inputmode="decimal" placeholder="0" value="${esc(draft.amount)}" autocomplete="off"></div>
-    ${k==='out'?`<div class="chips">${cats().map(c=>`<button class="chip ${draft.cat===c.id?'on':''}" data-cat="${esc(c.id)}"><i class="dot" style="background:${catColor(c.id)}"></i>${esc(c.name)}</button>`).join('')}</div>`:'<div style="height:10px"></div>'}
-    ${k==='transfer'?`<div class="row2 tr"><label class="field"><span>From</span>${acctSelect('qa-from',draft.from)}</label><label class="field"><span>To</span>${acctSelect('qa-to',draft.to)}</label></div>
-      <div class="small muted" style="margin:-4px 0 10px">Paying your credit card? Move it from your bank to the card here. It doesn’t count as spending twice.</div>`
-     :(multi?`<div class="acctline"><span>${k==='out'?'Paid with':'Into'}</span><div class="chips sm">${accts().filter(a=>k==='out'||a.type!=='credit').map(a=>`<button class="chip ${draft.acct===a.id?'on':''}" data-acct="${esc(a.id)}">${badge(a,18)}${esc(a.name)}</button>`).join('')}</div></div>`:'')}
-    ${k==='out'?goalChips(draft.goal,'data-qg'):''}
-    <div class="row2"><input class="inp" id="qa-note" placeholder="${k==='out'?'What for? (optional)':k==='in'?'From? (optional)':'Note (optional)'}" value="${esc(draft.note)}" autocomplete="off"><input class="inp" id="qa-date" type="date" value="${esc(draft.date)}"></div>
-    <div class="sugg" id="qa-sugg"></div>
-    <button class="btn" id="qa-add">${k==='out'?'Add spending':k==='in'?'Add money in':'Add transfer'}</button></div>`;
-
   // this period's spending
   const list=st.txs.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0));
   const shown=showAllTx?list:list.slice(0,8);
@@ -588,7 +574,6 @@ function renderHome(){
   h+=`<div class="card"><h2>Coming up</h2>${up.length?`<ul class="list">${up.map(o=>planOccRow(o)).join('')}</ul>`:'<div class="empty">Nothing planned yet.</div>'}
     <div class="btns"><button class="btn alt" data-act="newplan" data-type="bill">+ Bill</button><button class="btn alt" data-act="newplan" data-type="sub">+ Subscription</button></div></div>`;
   el.innerHTML=h;
-  bindQuickAdd(el);
 }
 /* ---------- description autocomplete ---------- */
 function noteIndex(kind){
@@ -660,9 +645,36 @@ function planOccRow(o,withSkip){
     ${withSkip&&it.repeat&&it.repeat!=='none'?`<button class="mini" data-act="skip" data-id="${esc(it.id)}" data-date="${o.date}">Skip</button>`:''}
     <div class="amt num ${isIn?'in':'bill'}">${isIn?'+':'−'}${money(o.amount)}</div></li>`;
 }
+function quickAddHTML(){
+  const t=today();if(!draft.date)draft.date=t;
+  if(!draft.cat||!cats().some(c=>c.id===draft.cat))draft.cat=(cats()[0]||{}).id||null;
+  if(!acctById(draft.acct))draft.acct=defAcct();
+  if(!acctById(draft.from))draft.from=defAcct();
+  if(!acctById(draft.to)||draft.to===draft.from)draft.to=((creditAccts()[0]||accts().find(a=>a.id!==draft.from))||{}).id;
+  const k=draft.kind,multi=accts().length>1;
+  return `<div id="qa">
+    <div class="seg-toggle"><button data-k="out" class="${k==='out'?'on':''}">Spent</button><button data-k="in" class="${k==='in'?'on':''}">Received</button>${multi?`<button data-k="transfer" class="${k==='transfer'?'on':''}">Transfer</button>`:''}</div>
+    <div class="amount-wrap"><span class="cur">${esc(cur())}</span><input class="amount-in" id="qa-amt" inputmode="decimal" placeholder="0" value="${esc(draft.amount)}" autocomplete="off"></div>
+    ${k==='out'?`<div class="chips">${cats().map(c=>`<button class="chip ${draft.cat===c.id?'on':''}" data-cat="${esc(c.id)}"><i class="dot" style="background:${catColor(c.id)}"></i>${esc(c.name)}</button>`).join('')}</div>`:'<div style="height:10px"></div>'}
+    ${k==='transfer'?`<div class="row2 tr"><label class="field"><span>From</span>${acctSelect('qa-from',draft.from)}</label><label class="field"><span>To</span>${acctSelect('qa-to',draft.to)}</label></div>
+      <div class="small muted" style="margin:-4px 0 10px">Paying your credit card? Move it from your bank to the card here. It doesn’t count as spending twice.</div>`
+     :(multi?`<div class="acctline"><span>${k==='out'?'Paid with':'Into'}</span><div class="chips sm">${accts().filter(a=>k==='out'||a.type!=='credit').map(a=>`<button class="chip ${draft.acct===a.id?'on':''}" data-acct="${esc(a.id)}">${badge(a,18)}${esc(a.name)}</button>`).join('')}</div></div>`:'')}
+    ${k==='out'?goalChips(draft.goal,'data-qg'):''}
+    <div class="row2"><input class="inp" id="qa-note" placeholder="${k==='out'?'What for? (optional)':k==='in'?'From? (optional)':'Note (optional)'}" value="${esc(draft.note)}" autocomplete="off"><input class="inp" id="qa-date" type="date" value="${esc(draft.date)}"></div>
+    <div class="sugg" id="qa-sugg"></div>
+    <button class="btn" id="qa-add">${k==='out'?'Add spending':k==='in'?'Add money in':'Add transfer'}</button></div>`;
+
+}
+/* the log-money sheet: opened from the + button on every screen */
+function openLog(date){
+  if(!S.settings)return;sheetCtx={type:'log'};if(date)draft.date=date;
+  openSheet(`<div class="sheet-h"><h3>Log money</h3><button class="iconbtn" data-act="close" aria-label="Close">✕</button></div>${quickAddHTML()}`);
+  bindQuickAdd($('#sheet-body'));
+  const a=$('#qa-amt');if(a&&!a.value)setTimeout(()=>a.focus(),60);
+}
 function bindQuickAdd(el){
   const q=el.querySelector('#qa');if(!q)return;
-  q.querySelectorAll('.seg-toggle button').forEach(b=>b.onclick=()=>{draft.kind=b.dataset.k;render(true)});
+  q.querySelectorAll('.seg-toggle button').forEach(b=>b.onclick=()=>{draft.kind=b.dataset.k;openLog()});
   q.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{draft.cat=b.dataset.cat;q.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b))});
   q.querySelectorAll('[data-qg]').forEach(b=>b.onclick=()=>{draft.goal=b.dataset.qg||null;q.querySelectorAll('[data-qg]').forEach(x=>x.classList.toggle('on',x===b))});
   q.querySelectorAll('[data-acct]').forEach(b=>b.onclick=()=>{draft.acct=b.dataset.acct;q.querySelectorAll('[data-acct]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -674,14 +686,14 @@ function bindQuickAdd(el){
     draft.note=e.note;draft.amount=amt.value||String(e.amt);
     if(draft.kind==='out'){const c=topCat(e);if(c)draft.cat=c}
     if(e.acct&&acctById(e.acct))draft.acct=e.acct;
-    blurAll();render(true);const a2=$('#qa-amt');if(a2){a2.focus();a2.select&&a2.select()}});
+    blurAll();openLog();const a2=$('#qa-amt');if(a2){a2.focus();a2.select&&a2.select()}});
   q.querySelector('#qa-add').onclick=()=>{
     const a=parseAmt(amt.value);if(!a){toast('Enter an amount');amt.focus();return}
     const t={id:newId(),date:date.value||today(),amount:a,kind:draft.kind,note:note.value.trim(),ts:Date.now()};
     if(draft.kind==='transfer'){t.from=fr.value;t.to=to.value;if(t.from===t.to){toast('Pick two different accounts');return}}
     else{t.acct=draft.acct||defAcct();if(draft.kind==='out'){t.cat=draft.cat||'other';if(draft.goal&&goalById(draft.goal))t.goal=draft.goal}}
     addTx(t);toast((draft.kind==='out'?'Logged ':draft.kind==='in'?'Added ':'Moved ')+money(a));
-    draft.amount='';draft.note='';draft.date=today();draft.goal=null;blurAll();render(true);
+    draft.amount='';draft.note='';draft.date=today();draft.goal=null;blurAll();closeSheet();render(true);
   };
 }
 
@@ -1336,8 +1348,8 @@ function renderSetup(){
 /* ---------- global clicks ---------- */
 document.addEventListener('click',e=>{
   if(e.target.closest('#eye')){HIDE=!HIDE;try{localStorage.setItem('mf-hide',HIDE?'1':'0')}catch(err){}render(true);toast(HIDE?'Amounts hidden':'Amounts shown');return}
-  const tab=e.target.closest('nav.tabs button');
-  if(tab){view=tab.dataset.tab;if(view!=='setup'){catDraft=null;payDraft=null;acctDraft=null;svMode=null}closeSheet();blurAll();render(true);window.scrollTo(0,0);return}
+  const tab=e.target.closest('nav.tabs button[data-tab]')||e.target.closest('#gear');
+  if(tab){view=tab.dataset.tab||'setup';if(view!=='setup'){catDraft=null;payDraft=null;acctDraft=null;svMode=null}closeSheet();blurAll();render(true);window.scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(!a)return;
   const act=a.dataset.act;
   if(act==='close')closeSheet();
@@ -1352,6 +1364,7 @@ document.addEventListener('click',e=>{
   else if(act==='skip'){e.stopPropagation();const it=items().find(x=>x.id===a.dataset.id);if(it){it.skips=[...(it.skips||[]),a.dataset.date];savePlans();toast('Skipped '+fmtShort(a.dataset.date));render(true)}}
   else if(act==='restore')openRestore();
   else if(act==='backupnow')downloadBackup();
+  else if(act==='log')openLog();
   else if(act==='acct')openAcct(a.dataset.id);
   else if(act==='goal')openGoal(a.dataset.id);
   else if(act==='newgoal')openGoalForm(null);
